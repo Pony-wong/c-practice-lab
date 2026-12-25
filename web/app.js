@@ -430,7 +430,7 @@ async function showProblem(id) {
     h("section", null, editor.el,
       h("div", { className: "actions" }, submitButton, tryButton,
         h("span", { className: "small soft" }, "提交也可以按 ⌘ + 回车"),
-        h("span", { className: "push" }), resetButton, answerButton),
+        h("span", { className: "push" }, resetButton, answerButton)),
       needsInput ? h("details", { className: "own small" },
         h("summary", { className: "soft" }, "换成自己的输入来试运行"), given) : null,
       item.sandboxed ? null : h("p", { className: "small soft" }, "这台电脑上没能打开隔离保护，请只运行自己写的代码。"),

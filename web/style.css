@@ -113,7 +113,7 @@ pre.program { white-space: pre; overflow-x: auto; }
 .own { margin: 0 0 12px; }
 .given { display: block; width: 100%; margin-top: 6px; color: inherit; resize: vertical; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 12px 0; }
-.actions .push { margin-left: auto; }
+.actions .push { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0 16px; }
 
 .result { border-radius: 10px; padding: 14px 16px; margin-top: 12px; background: var(--bad-tint); }
 .result.good { background: var(--tint); }
