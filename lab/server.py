@@ -12,11 +12,19 @@ WEB = Path(__file__).resolve().parent.parent / "web"
 FILES = {
     "/": ("index.html", "text/html"),
     "/app.js": ("app.js", "text/javascript"),
+    "/paint.js": ("paint.js", "text/javascript"),
     "/style.css": ("style.css", "text/css"),
     "/icon.svg": ("icon.svg", "image/svg+xml"),
 }
 MAX_BODY = 256 * 1024
-KINDS = {"code": "编程题", "read": "读程序"}
+KINDS = {"code": "编程题", "fix": "改错题", "read": "读程序"}
+
+
+def reason(result):
+    """用一句话说这次错在哪，记到错题本里。"""
+    if result["verdict"] == "compile":
+        return result["notes"][0]["text"]
+    return result["fail"]["message"] if result["fail"] else ""
 
 
 class Refused(Exception):
@@ -121,7 +129,9 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/topics":
             return self._json(self._topics())
         if path == "/api/mistakes":
-            return self._json([{**self._card(m["id"]), **m} for m in self.store.mistakes()])
+            return self._json({
+                "items": [{**self._card(m["id"]), **m} for m in self.store.mistakes()],
+                "often": self.store.often()})
         found = re.fullmatch(r"/api/problem/([a-z0-9-]+)", path)
         if found:
             return self._json(self._detail(found.group(1)))
@@ -132,7 +142,7 @@ class Handler(BaseHTTPRequestHandler):
                 for p in self.store.plan()]
         weak = [t["name"] for t in self.store.topics() if t["state"] == "weak"]
         more = self.store.one_more() if all(p["done"] for p in plan) else None
-        return {"plan": plan, "weak": weak, "more": more}
+        return {"plan": plan, "weak": weak, "more": more, "recent": self.store.recent()}
 
     def _topics(self):
         states = self.store.states()
@@ -146,9 +156,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def _detail(self, pid):
         item = self._problem(pid)
-        data = {**self._card(pid), "reading": item["kind"] == "read", "text": item["text"],
+        data = {**self._card(pid), "reading": item["kind"] == "read",
+                "fixing": item["kind"] == "fix", "text": item["text"],
                 "input": item["input"], "output": item["output"], "hint": item["hint"],
-                "starter": item["starter"], "draft": self.store.draft(pid), "sample": None}
+                "starter": item["starter"], "draft": self.store.draft(pid), "sample": None,
+                "can_peek": self.store.can_peek(pid), "sandboxed": judge.sandboxed()}
         if data["reading"]:
             data["program"] = item["solution"]
         else:
@@ -170,10 +182,10 @@ class Handler(BaseHTTPRequestHandler):
 
         item = self._problem(data.get("id"))
         if path == "/api/answer":
-            message = self.store.record(item["id"], "peek", "")
+            message = self.store.record(item["id"], "peek", "", "看了答案")
             return self._json({
-                "solution": item["solution"] if item["kind"] == "code"
-                else item["cases"][0]["out"],
+                "solution": item["cases"][0]["out"] if item["kind"] == "read"
+                else item["solution"],
                 "why": item["why"], "mistake": item.get("mistake", {}).get("note", ""),
                 "review": message})
 
@@ -183,13 +195,20 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/api/draft":
             self.store.save_draft(item["id"], code)
             return self._json({"ok": True})
+        if path == "/api/run" and item["kind"] != "read":
+            self.store.save_draft(item["id"], code)
+            given = data.get("input")
+            if not isinstance(given, str):
+                raise Refused(400, "没有收到输入")
+            return self._json(judge.try_run(code, given, item["cases"][0].get("files")))
         if path == "/api/submit":
             self.store.save_draft(item["id"], code)
             if item["kind"] == "read":
                 result = judge.judge_reading(code, item["cases"][0]["out"])
             else:
-                result = judge.judge(code, item["cases"])
-            result["review"] = self.store.record(item["id"], result["verdict"], code)
+                result = judge.judge(code, item["cases"], item["rules"])
+            result["review"] = self.store.record(item["id"], result["verdict"], code,
+                                                 reason(result))
             if result["verdict"] == "pass":
                 result["why"] = item["why"]
             return self._json(result)

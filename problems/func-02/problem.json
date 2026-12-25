@@ -14,6 +14,13 @@
     "note": "只加了一次，没有加到只剩一位。",
     "verdict": "wrong"
   },
+  "rules": [
+    {
+      "in": "main",
+      "need": "\\bdigit_sum\\s*\\(",
+      "say": "要写函数 digit_sum，并在 main 里调用它。"
+    }
+  ],
   "cases": [
     {
       "in": "987\n",

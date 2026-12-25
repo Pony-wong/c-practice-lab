@@ -14,6 +14,16 @@
     "note": "只借了 n 个字节，不够放 n 个整数。",
     "verdict": "crash"
   },
+  "rules": [
+    {
+      "need": "\\b[mc]alloc\\s*\\(",
+      "say": "要用 malloc 借内存，不要直接定义数组。"
+    },
+    {
+      "free": true,
+      "say": "借的内存没有还，最后要 free。"
+    }
+  ],
   "cases": [
     {
       "in": "4\n1 2 3 4\n",

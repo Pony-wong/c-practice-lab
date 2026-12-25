@@ -14,6 +14,13 @@
     "note": "剩下的秒数应该用取余。",
     "verdict": "wrong"
   },
+  "rules": [
+    {
+      "in": "main",
+      "need": "\\bsplit\\s*\\(",
+      "say": "要写函数 split，并在 main 里调用它。"
+    }
+  ],
   "cases": [
     {
       "in": "125\n",

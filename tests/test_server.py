@@ -41,7 +41,7 @@ class ServerTest(unittest.TestCase):
         self.assertEqual(self.web.server_address[0], "127.0.0.1")
 
     def test_pages(self):
-        for path in ("/", "/app.js", "/style.css", "/icon.svg", "/api/ping", "/api/today",
+        for path in ("/", "/app.js", "/paint.js", "/style.css", "/icon.svg", "/api/ping", "/api/today",
                      "/api/topics", "/api/mistakes", "/api/problem/ptr-01"):
             self.assertEqual(self.ask("GET", path)[0], 200, path)
 
@@ -60,6 +60,27 @@ class ServerTest(unittest.TestCase):
         result = json.loads(self.ask("POST", "/api/submit", {"id": "io-01", "code": solution})[1])
         self.assertEqual(result["verdict"], "pass")
         self.assertEqual(json.loads(self.ask("GET", "/api/problem/io-01")[1])["draft"], solution)
+        mistakes = json.loads(self.ask("GET", "/api/mistakes")[1])["items"]
+        self.assertTrue(next(m for m in mistakes if m["id"] == "io-01")["note"])
+
+    def test_trying_out_is_not_a_submission(self):
+        before = len(self.store._rows("SELECT * FROM attempt"))
+        code = '#include <stdio.h>\nint main(void) { int a; scanf("%d", &a); printf("%d", a * 2); }'
+        status, text = self.ask("POST", "/api/run", {"id": "io-02", "code": code, "input": "21"})
+        self.assertEqual((status, json.loads(text)["got"].strip()), (200, "42"))
+        self.assertEqual(len(self.store._rows("SELECT * FROM attempt")), before)
+        self.assertEqual(self.ask("POST", "/api/run", {"id": "io-02", "code": code})[0], 400)
+        reading = next(p for p, item in self.store.problems.items() if item["kind"] == "read")
+        self.assertEqual(
+            self.ask("POST", "/api/run", {"id": reading, "code": code, "input": ""})[0], 404)
+
+    def test_right_output_but_not_as_asked(self):
+        solution = self.store.problems["memory-01"]["solution"]
+        code = "\n".join(row for row in solution.split("\n") if "free(" not in row)
+        result = json.loads(self.ask("POST", "/api/submit", {"id": "memory-01", "code": code})[1])
+        self.assertEqual(result["verdict"], "rule")
+        self.assertIn("free", result["fail"]["message"])
+        self.assertEqual(self.store.states()["memory-01"], "none")
 
     def test_solution_is_not_sent_early(self):
         for pid, item in self.store.problems.items():
@@ -67,12 +88,16 @@ class ServerTest(unittest.TestCase):
             data = json.loads(text)
             self.assertNotIn("solution", data)
             self.assertNotIn("why", data)
+            self.assertNotIn("mistake", data)
+            if item["kind"] == "fix":  # 改错题不能提前说出错在哪
+                self.assertNotIn(item["mistake"]["note"], text)
 
     def test_other_websites_are_refused(self):
         data = {"id": "io-01", "code": "int main(void) {}"}
         for headers in ({"Origin": "https://evil.example"}, {"Origin": "null"},
                         {"Host": "evil.example"}, {"Host": f"evil.example:{self.port}"}):
-            self.assertEqual(self.ask("POST", "/api/submit", data, headers)[0], 403, headers)
+            for path in ("/api/submit", "/api/run", "/api/draft"):
+                self.assertEqual(self.ask("POST", path, data, headers)[0], 403, headers)
         self.assertEqual(self.ask("GET", "/api/today", headers={"Host": "evil.example"})[0], 403)
         self.assertEqual(
             self.ask("POST", "/api/submit", data, {"Content-Type": "text/plain"})[0], 415)

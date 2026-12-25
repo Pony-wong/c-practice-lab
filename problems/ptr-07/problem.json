@@ -14,6 +14,13 @@
     "note": "顺序反了，*b 先被盖掉，*c 拿到的是 a 的数。",
     "verdict": "wrong"
   },
+  "rules": [
+    {
+      "in": "main",
+      "need": "\\brotate\\s*\\(",
+      "say": "要写函数 rotate，并在 main 里调用它。"
+    }
+  ],
   "cases": [
     {
       "in": "1 2 3\n",

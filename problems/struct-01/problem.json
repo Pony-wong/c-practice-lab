@@ -14,6 +14,12 @@
     "note": "只输出了单价，没乘数量。",
     "verdict": "wrong"
   },
+  "rules": [
+    {
+      "need": "\\bstruct\\b",
+      "say": "要定义一个结构体来存。"
+    }
+  ],
   "cases": [
     {
       "in": "latte 18 2\n",

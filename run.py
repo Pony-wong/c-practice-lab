@@ -67,6 +67,7 @@ def main():
     print("关掉这个窗口，或者按 Control + C，就会停止。", flush=True)
     for name in ("SIGTERM", "SIGHUP"):
         signal.signal(getattr(signal, name), stop)
+    threading.Thread(target=judge.warm_up, daemon=True).start()
     if not options.no_browser:
         threading.Timer(0.3, webbrowser.open, [address]).start()
     try:

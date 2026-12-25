@@ -1,0 +1,37 @@
+{
+  "title": "松手早了一步",
+  "topic": "memory",
+  "level": 2,
+  "kind": "fix",
+  "text": [
+    "函数 clear 想把链表的结点一个个还回去，可是走到一半就崩溃。把它改好。"
+  ],
+  "input": "第一行 n（0 到 100），第二行 n 个整数。",
+  "output": "链表里的数；空链表输出 empty。",
+  "hint": "结点还掉以后，还能去看它的 next 吗？",
+  "why": "free 之后，这块内存就不归你了，里面的 next 也不能再看。所以要先把下一个的地址记下来，再 free。",
+  "mistake": {
+    "note": "先 free 了结点，又去看它的 next。",
+    "verdict": "crash"
+  },
+  "rules": [
+    {
+      "free": true,
+      "say": "每个结点都要 free，不能为了不崩溃就不还了。"
+    }
+  ],
+  "cases": [
+    {
+      "in": "3\n1 2 3\n",
+      "out": "1 2 3\n"
+    },
+    {
+      "in": "1\n5\n",
+      "out": "5\n"
+    },
+    {
+      "in": "0\n",
+      "out": "empty\n"
+    }
+  ]
+}

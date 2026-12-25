@@ -1,0 +1,35 @@
+{
+  "title": "暗号明明对了",
+  "topic": "string",
+  "level": 1,
+  "kind": "fix",
+  "text": [
+    "这段程序想检查暗号是不是 sesame，对了输出 open，不对输出 wrong。可是输入正确的暗号，它也说 wrong。把它改好。"
+  ],
+  "input": "一个单词，不超过 20 个字母。",
+  "output": "open 或 wrong。",
+  "hint": "字符串不能用 == 比较。string.h 里有一个专门用来比较的函数。",
+  "why": "用 == 比的是两个字符串放在哪里，不是里面写了什么。strcmp 会一个个字符地比，完全一样时返回 0。",
+  "mistake": {
+    "note": "用 == 比较字符串。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "sesame\n",
+      "out": "open\n"
+    },
+    {
+      "in": "sesam\n",
+      "out": "wrong\n"
+    },
+    {
+      "in": "Sesame\n",
+      "out": "wrong\n"
+    },
+    {
+      "in": "sesames\n",
+      "out": "wrong\n"
+    }
+  ]
+}

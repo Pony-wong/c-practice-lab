@@ -14,6 +14,13 @@
     "note": "没写停下来的条件，递归停不住。",
     "verdict": "crash"
   },
+  "rules": [
+    {
+      "in": "fold",
+      "need": "\\bfold\\s*\\(",
+      "say": "要用递归来写：在 fold 里面调用 fold 自己。"
+    }
+  ],
   "cases": [
     {
       "in": "10\n",

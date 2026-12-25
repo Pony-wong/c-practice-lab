@@ -2,14 +2,15 @@
 import json
 import sqlite3
 import threading
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 
 from . import schedule
 from .problems import TOPICS
 
 TABLES = """
 CREATE TABLE IF NOT EXISTS attempt (
-    id INTEGER PRIMARY KEY, problem TEXT, day TEXT, at TEXT, verdict TEXT, code TEXT);
+    id INTEGER PRIMARY KEY, problem TEXT, day TEXT, at TEXT, verdict TEXT, code TEXT,
+    note TEXT NOT NULL DEFAULT '');
 CREATE TABLE IF NOT EXISTS book (
     problem TEXT PRIMARY KEY, stage INTEGER, due TEXT, wrong INTEGER);
 CREATE TABLE IF NOT EXISTS plan (
@@ -18,8 +19,8 @@ CREATE TABLE IF NOT EXISTS draft (problem TEXT PRIMARY KEY, day TEXT, code TEXT)
 CREATE TABLE IF NOT EXISTS setting (name TEXT PRIMARY KEY, value TEXT);
 """
 
-# 编译没过、只差空格，多半是手误，不算做错
-NOT_COUNTED = ("compile", "format")
+# 编译没过、只差空格、答案对了但没按要求写，都不算做错
+NOT_COUNTED = ("compile", "format", "rule")  # 直接写进 SQL 里也正好是对的写法
 
 
 def day_words(day, today):
@@ -38,6 +39,9 @@ class Store:
         self.db = sqlite3.connect(str(path), check_same_thread=False)
         self.db.row_factory = sqlite3.Row
         self.db.executescript(TABLES)
+        if "note" not in {row["name"] for row in self._rows("PRAGMA table_info(attempt)")}:
+            # 第一版的记录里没有“错在哪”这一列，补上，原来的记录不变
+            self.db.execute("ALTER TABLE attempt ADD COLUMN note TEXT NOT NULL DEFAULT ''")
 
     def close(self):
         with self.lock:
@@ -48,14 +52,15 @@ class Store:
 
     # ---------- 记录 ----------
 
-    def record(self, pid, verdict, code):
-        """记下一次提交，更新错题本，返回一句给用户看的话。"""
+    def record(self, pid, verdict, code, note=""):
+        """记下一次提交，更新错题本，返回一句给用户看的话。note 是一句“错在哪”。"""
         with self.lock, self.db:
             today = self.today()
             self.db.execute(
-                "INSERT INTO attempt (problem, day, at, verdict, code) VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO attempt (problem, day, at, verdict, code, note) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
                 (pid, today.isoformat(), datetime.now().isoformat(timespec="seconds"),
-                 verdict, code))
+                 verdict, code, note))
             if verdict in NOT_COUNTED:
                 return ""
             entry = self._entry(pid)
@@ -69,9 +74,8 @@ class Store:
                 self.db.execute("UPDATE book SET stage = ?, due = ? WHERE problem = ?",
                                 (stage, due.isoformat(), pid))
                 return f"这题在错题本里，{day_words(due, today)}再做一遍。"
-            if verdict == "peek" and self._passed(pid) and (
-                    entry is None or entry["due"] > today):
-                return ""  # 已经会了，回头看看答案，不算错
+            if verdict == "peek" and self.can_peek(pid):
+                return ""
             stage, due = schedule.after_wrong(today)
             self.db.execute(
                 "INSERT INTO book VALUES (?, ?, ?, 1) ON CONFLICT (problem) DO UPDATE "
@@ -88,6 +92,12 @@ class Store:
     def _passed(self, pid, day=None):
         sql = "SELECT 1 FROM attempt WHERE problem = ? AND verdict = 'pass'"
         return bool(self._rows(sql + " AND day = ?", pid, day) if day else self._rows(sql, pid))
+
+    def can_peek(self, pid):
+        """已经做对过、今天也不用复习的题，回头看看答案不算错。"""
+        with self.lock:
+            entry = self._entry(pid)
+            return self._passed(pid) and (entry is None or entry["due"] > self.today())
 
     def save_draft(self, pid, code):
         with self.lock, self.db:
@@ -135,7 +145,7 @@ class Store:
     def topics(self):
         with self.lock:
             tried = {r["problem"] for r in self._rows(
-                "SELECT DISTINCT problem FROM attempt WHERE verdict NOT IN (?, ?)", *NOT_COUNTED)}
+                f"SELECT DISTINCT problem FROM attempt WHERE verdict NOT IN {NOT_COUNTED}")}
             book = {r["problem"] for r in self._rows("SELECT problem FROM book")}
             focus = self.focus()
             result = []
@@ -197,12 +207,42 @@ class Store:
     def mistakes(self):
         with self.lock:
             today = self.today()
-            rows = self._rows("SELECT * FROM book ORDER BY due, problem")
+            rows = self._rows(
+                "SELECT *, (SELECT note FROM attempt WHERE attempt.problem = book.problem AND "
+                f"note != '' AND verdict NOT IN {NOT_COUNTED} ORDER BY id DESC LIMIT 1) AS note "
+                "FROM book ORDER BY due, problem")
             return [{"id": r["problem"], "wrong": r["wrong"], "right": r["stage"],
+                     "note": r["note"] or "",
                      "need": len(schedule.GAPS),
                      "due": day_words(date.fromisoformat(r["due"]), today),
                      "is_due": date.fromisoformat(r["due"]) <= today}
                     for r in rows if r["problem"] in self.problems]
+
+    def often(self):
+        """最常犯的错，最多 3 种。同一天在同一道题上犯几次，只算一次。"""
+        with self.lock:
+            rows = self._rows(
+                "SELECT note, COUNT(DISTINCT day || problem) AS times FROM attempt "
+                "WHERE note != '' AND verdict != 'peek' AND note NOT LIKE '%行和%不一样%' "
+                "GROUP BY note HAVING times > 1 ORDER BY times DESC, MAX(id) DESC LIMIT 3")
+            return [{"note": r["note"], "times": r["times"]} for r in rows]
+
+    def recent(self, count=14):
+        """最近两周每天做对几道，以及到今天为止连着做了几天。"""
+        with self.lock:
+            done = {r["day"]: r["n"] for r in self._rows(
+                "SELECT day, COUNT(DISTINCT problem) AS n FROM attempt "
+                "WHERE verdict = 'pass' GROUP BY day")}
+        today = self.today()
+        days = [today - timedelta(days=back) for back in range(count - 1, -1, -1)]
+        # 今天还没开始做，不算断了
+        day = today if today.isoformat() in done else today - timedelta(days=1)
+        streak = 0
+        while day.isoformat() in done:
+            streak += 1
+            day -= timedelta(days=1)
+        return {"streak": streak, "days": [
+            {"day": f"{d.month} 月 {d.day} 日", "count": done.get(d.isoformat(), 0)} for d in days]}
 
     def states(self):
         """每道题的状态：book（在错题本）/ pass（做对过）/ none"""

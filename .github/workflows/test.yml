@@ -1,0 +1,26 @@
+name: 测试
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: 看看版本
+        run: |
+          sw_vers
+          clang --version
+          python3 --version
+          /usr/bin/python3 --version
+      - name: 用新的 Python 跑
+        run: python3 -m tests
+      - name: 用 macOS 自带的 Python 跑
+        run: /usr/bin/python3 -m tests

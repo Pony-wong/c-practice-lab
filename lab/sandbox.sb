@@ -1,0 +1,29 @@
+(version 1)
+
+; 交给 macOS 自带的 sandbox-exec 用。先全部禁止，再一条条放行。
+; 没写在这里的都不行：联网、启动别的程序、读写个人文件。
+(deny default)
+
+; 只能运行这一个程序
+(allow process-exec* (literal (param "PROGRAM")))
+(allow process-info* (target self))
+(allow signal (target self))
+(allow sysctl-read)
+
+; 只能读系统自带的库和 clang 的运行库
+(allow file-read-metadata)
+(allow file-read*
+  (literal "/")
+  (literal (param "PROGRAM"))
+  (subpath (param "RUNTIME"))
+  (subpath "/System")
+  (subpath "/usr/lib")
+  (subpath "/usr/share")
+  (subpath "/private/var/db/timezone")
+  (literal "/private/etc/localtime")
+  (literal "/dev/random")
+  (literal "/dev/urandom"))
+
+; 只能在这道题自己的临时文件夹里读写
+(allow file-read* file-write* (subpath (param "FOLDER")))
+(allow file-read* file-write* (literal "/dev/null"))

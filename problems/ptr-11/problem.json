@@ -1,0 +1,42 @@
+{
+  "title": "两头往中间走",
+  "topic": "pointer",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "写函数 reverse：left 指向第一个数，right 指向最后一个数。让它们一边交换一边往中间走，把数组倒过来。函数里不要用 [ ]。"
+  ],
+  "input": "第一行 n（1 到 100），第二行 n 个整数。main 已经写好了。",
+  "output": "倒过来的 n 个数，用空格隔开。",
+  "hint": "while (left < right)：交换 *left 和 *right，然后 left++、right--。",
+  "why": "两个指针可以比大小，left < right 表示它们还没碰面。个数是双数时，它们会擦肩而过，所以不能用 != 来判断。",
+  "mistake": {
+    "note": "用 != 判断，个数是双数时两个指针会错过，一直走到数组外面。",
+    "verdict": "crash"
+  },
+  "rules": [
+    {
+      "in": "reverse",
+      "ban": "\\[",
+      "say": "函数里不要用 [ ]，用 *left 和 *right。"
+    }
+  ],
+  "cases": [
+    {
+      "in": "5\n1 2 3 4 5\n",
+      "out": "5 4 3 2 1\n"
+    },
+    {
+      "in": "4\n1 2 3 4\n",
+      "out": "4 3 2 1\n"
+    },
+    {
+      "in": "1\n6\n",
+      "out": "6\n"
+    },
+    {
+      "in": "2\n8 -8\n",
+      "out": "-8 8\n"
+    }
+  ]
+}

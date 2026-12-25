@@ -1,0 +1,35 @@
+{
+  "title": "一共有几节车厢",
+  "topic": "memory",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "写函数 length：数一数链表有几个结点。其他函数都写好了。"
+  ],
+  "input": "第一行 n（0 到 100），第二行 n 个整数。",
+  "output": "结点的个数。",
+  "hint": "让一个指针从 head 开始，不是 NULL 就数 1，然后走到 next。",
+  "why": "走链表就是这三步：从 head 开始；不是 NULL 就处理；然后 p = p->next。空链表一开始就是 NULL，正好数出 0。",
+  "mistake": {
+    "note": "走到最后一个就停了，没有把它数进去。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "3\n5 6 7\n",
+      "out": "3\n"
+    },
+    {
+      "in": "0\n",
+      "out": "0\n"
+    },
+    {
+      "in": "1\n9\n",
+      "out": "1\n"
+    },
+    {
+      "in": "5\n1 1 1 1 1\n",
+      "out": "5\n"
+    }
+  ]
+}

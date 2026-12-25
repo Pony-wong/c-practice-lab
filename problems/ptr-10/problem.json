@@ -1,0 +1,19 @@
+{
+  "title": "从中间开始读",
+  "topic": "pointer",
+  "level": 2,
+  "kind": "read",
+  "text": [
+    "不运行，自己推一遍：这段程序会输出什么？"
+  ],
+  "input": "",
+  "output": "",
+  "hint": "%s 会从给它的地址开始，一直打印到 '\\0'。p 指向的就是 s 里面的字符，不是复印件。",
+  "why": "p 指向 s[1]，所以先打印 bcde。改 *p 就是改 s[1]，s 变成 aXcde。p 再走两格到 s[3]，是 d。",
+  "cases": [
+    {
+      "in": "",
+      "out": "bcde\nd aXcde\n"
+    }
+  ]
+}
