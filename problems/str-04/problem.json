@@ -1,0 +1,43 @@
+{
+  "title": "左右对称的昵称",
+  "topic": "string",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "判断一个昵称正着读和倒着读是不是一样。大写和小写算同一个字母。"
+  ],
+  "input": "一个没有空格的字符串，长度 1 到 50。",
+  "output": "对称输出 yes，否则输出 no。",
+  "hint": "用两个下标，一个从头往后，一个从尾往前，碰面就停。",
+  "why": "tolower 能把大写变成小写，在 ctype.h 里。先统一大小写再比较。",
+  "mistake": {
+    "note": "没有统一大小写，A 和 a 被当成不一样。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "Anna\n",
+      "out": "yes\n"
+    },
+    {
+      "in": "abca\n",
+      "out": "no\n"
+    },
+    {
+      "in": "x\n",
+      "out": "yes\n"
+    },
+    {
+      "in": "Level\n",
+      "out": "yes\n"
+    },
+    {
+      "in": "ab\n",
+      "out": "no\n"
+    },
+    {
+      "in": "a1B1A\n",
+      "out": "yes\n"
+    }
+  ]
+}

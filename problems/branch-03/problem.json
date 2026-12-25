@@ -1,0 +1,19 @@
+{
+  "title": "少了 break",
+  "topic": "branch",
+  "level": 2,
+  "kind": "read",
+  "text": [
+    "不运行，自己推一遍：这段程序会输出什么？"
+  ],
+  "input": "",
+  "output": "",
+  "hint": "进入对上的 case 以后，没遇到 break 就会一直往下走。",
+  "why": "n 是 2，从 case 2 进去，打印 B；没有 break，接着打印 C；遇到 break 才出来。",
+  "cases": [
+    {
+      "in": "",
+      "out": "BC\n"
+    }
+  ]
+}

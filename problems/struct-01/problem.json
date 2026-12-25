@@ -1,0 +1,31 @@
+{
+  "title": "一张小票",
+  "topic": "struct",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "定义一个结构体 Drink，里面有名字、单价、数量。读入一种饮料，输出名字和总价。"
+  ],
+  "input": "名字（不超过 20 个字母）、单价、数量。",
+  "output": "名字和总价，用空格隔开。",
+  "hint": "结构体定义的 } 后面要有分号。用 d.price 取出里面的一项。",
+  "why": "结构体把属于同一个东西的几个数据放在一起。",
+  "mistake": {
+    "note": "只输出了单价，没乘数量。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "latte 18 2\n",
+      "out": "latte 36\n"
+    },
+    {
+      "in": "tea 6 1\n",
+      "out": "tea 6\n"
+    },
+    {
+      "in": "cocoa 15 0\n",
+      "out": "cocoa 0\n"
+    }
+  ]
+}

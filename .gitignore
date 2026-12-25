@@ -1,0 +1,11 @@
+# 个人刷题记录，只留在本机，绝不要提交
+/data/
+
+__pycache__/
+*.pyc
+.venv/
+*.dSYM/
+.DS_Store
+.vscode/
+.idea/
+.claude/

@@ -1,0 +1,49 @@
+{
+  "title": "挑出及格的人",
+  "topic": "file",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "文件 scores.txt 每行是一个名字和分数。把 60 分及以上的人的名字写进 pass.txt，一行一个，并在屏幕上输出及格人数。"
+  ],
+  "input": "没有键盘输入，数据在 scores.txt 里。名字不超过 20 个字母。",
+  "output": "屏幕：及格人数。\n文件 pass.txt：及格的名字，顺序不变。",
+  "hint": "要同时打开两个文件：一个用 \"r\" 读，一个用 \"w\" 写。",
+  "why": "fscanf 一次读两样东西，两样都读到时返回 2。",
+  "mistake": {
+    "note": "60 分也算及格。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "",
+      "files": {
+        "scores.txt": "mia 80\nbob 59\nzoe 60\n"
+      },
+      "out": "2\n",
+      "out_files": {
+        "pass.txt": "mia\nzoe\n"
+      }
+    },
+    {
+      "in": "",
+      "files": {
+        "scores.txt": "leo 10\n"
+      },
+      "out": "0\n",
+      "out_files": {
+        "pass.txt": ""
+      }
+    },
+    {
+      "in": "",
+      "files": {
+        "scores.txt": "a 100\nb 99\n"
+      },
+      "out": "2\n",
+      "out_files": {
+        "pass.txt": "a\nb\n"
+      }
+    }
+  ]
+}

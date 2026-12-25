@@ -1,0 +1,35 @@
+{
+  "title": "自己数长度",
+  "topic": "string",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "不用 strlen，自己写函数 my_len 数出字符串的长度。main 会读两个单词，输出长的那个；一样长就输出第一个。"
+  ],
+  "input": "两个单词，用空格隔开，每个不超过 50 个字母。main 已经写好了。",
+  "output": "较长的单词和它的长度，用空格隔开。",
+  "hint": "字符串末尾藏着一个 '\\0'。从下标 0 开始往后走，碰到它就停。",
+  "why": "C 不会单独记录字符串有多长，全靠结尾的 \\0 判断，strlen 也是这样数的。",
+  "mistake": {
+    "note": "把结尾的 \\0 也算进了长度。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "pen notebook\n",
+      "out": "notebook 8\n"
+    },
+    {
+      "in": "cat dog\n",
+      "out": "cat 3\n"
+    },
+    {
+      "in": "hello hi\n",
+      "out": "hello 5\n"
+    },
+    {
+      "in": "a bb\n",
+      "out": "bb 2\n"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "title": "字母往后挪",
+  "topic": "string",
+  "level": 3,
+  "kind": "code",
+  "text": [
+    "写一个传纸条的小暗号：每个英文字母往后挪 k 位，z 后面接着回到 a；大写还是大写，小写还是小写；其他字符不变。"
+  ],
+  "input": "第一行 k（0 到 25），第二行一句话，长度不超过 200。",
+  "output": "挪好以后的一句话。",
+  "hint": "读完 k 以后，行尾还留着一个换行，要先用 getchar 吃掉。(c - 'a' + k) % 26 + 'a'。",
+  "why": "先减去 'a' 变成 0 到 25，加 k 后用 % 26 绕回来，再加回 'a'。",
+  "mistake": {
+    "note": "没吃掉第一行的换行，fgets 读到的是空行。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "3\nHello, xyz!\n",
+      "out": "Khoor, abc!\n"
+    },
+    {
+      "in": "0\nSame Text\n",
+      "out": "Same Text\n"
+    },
+    {
+      "in": "25\nAbc\n",
+      "out": "Zab\n"
+    },
+    {
+      "in": "1\nz Z 9\n",
+      "out": "a A 9\n"
+    }
+  ]
+}

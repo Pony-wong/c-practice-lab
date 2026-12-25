@@ -1,0 +1,35 @@
+{
+  "title": "名字谁排最前",
+  "topic": "string",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "读 n 个英文名字（都是小写），按字典顺序找出最前面和最后面的。"
+  ],
+  "input": "第一行 n（1 到 50），接下来 n 个名字，每个不超过 20 个字母。",
+  "output": "最前面的名字和最后面的名字，用空格隔开。",
+  "hint": "比较字符串用 strcmp，复制用 strcpy，不能用 < 和 =。",
+  "why": "strcmp(a, b) < 0 表示 a 排在 b 前面。",
+  "mistake": {
+    "note": "strcmp 的大于小于记反了。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "3\nmia bob zoe\n",
+      "out": "bob zoe\n"
+    },
+    {
+      "in": "1\nleo\n",
+      "out": "leo leo\n"
+    },
+    {
+      "in": "4\nann anna an andy\n",
+      "out": "an anna\n"
+    },
+    {
+      "in": "2\nb a\n",
+      "out": "a b\n"
+    }
+  ]
+}

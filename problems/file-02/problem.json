@@ -1,0 +1,40 @@
+{
+  "title": "写一张购物清单",
+  "topic": "file",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "读 n 样东西的名字，带上编号写进文件 list.txt。"
+  ],
+  "input": "第一行 n（1 到 50），接下来 n 个单词，每个不超过 20 个字母。",
+  "output": "屏幕上不用输出。文件 list.txt 里有 n 行，像 1. milk",
+  "hint": "fopen 的第二个参数写 \"w\"。用 fprintf(f, ...) 写进文件，最后 fclose(f)。",
+  "why": "fprintf 和 printf 用法一样，只是第一个参数说明写到哪个文件。",
+  "mistake": {
+    "note": "打印到了屏幕上，没有写进文件。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "2\nmilk bread\n",
+      "out": "",
+      "out_files": {
+        "list.txt": "1. milk\n2. bread\n"
+      }
+    },
+    {
+      "in": "1\npen\n",
+      "out": "",
+      "out_files": {
+        "list.txt": "1. pen\n"
+      }
+    },
+    {
+      "in": "3\na b c\n",
+      "out": "",
+      "out_files": {
+        "list.txt": "1. a\n2. b\n3. c\n"
+      }
+    }
+  ]
+}

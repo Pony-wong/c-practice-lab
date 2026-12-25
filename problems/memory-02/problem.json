@@ -1,0 +1,19 @@
+{
+  "title": "手拉手的结点",
+  "topic": "memory",
+  "level": 1,
+  "kind": "read",
+  "text": [
+    "不运行，自己推一遍：这段程序会输出什么？"
+  ],
+  "input": "",
+  "output": "",
+  "hint": "每个结点有一个 next，指向下一个。从 &c 开始顺着走。",
+  "why": "c 指向 b，b 指向 a，a 的 next 是 NULL，走到这里就停。所以是 3 2 1。",
+  "cases": [
+    {
+      "in": "",
+      "out": "3 2 1\n"
+    }
+  ]
+}

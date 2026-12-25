@@ -1,0 +1,35 @@
+{
+  "title": "用指针数及格人数",
+  "topic": "pointer",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "写函数 count_pass：只用两个指针（开头 begin，和末尾的下一格 end），数出有几个分数大于等于 60。函数里不要用 [ ]。"
+  ],
+  "input": "第一行 n（1 到 100），第二行 n 个分数。main 已经写好了。",
+  "output": "及格的人数。",
+  "hint": "for (const int *p = begin; p < end; p++)，*p 就是当前的分数。",
+  "why": "end 指向最后一个元素的后面一格，所以用 p < end，不能取 *end。",
+  "mistake": {
+    "note": "写成 p <= end，多看了数组外面的一格。",
+    "verdict": "crash"
+  },
+  "cases": [
+    {
+      "in": "5\n60 59 100 0 75\n",
+      "out": "3\n"
+    },
+    {
+      "in": "1\n59\n",
+      "out": "0\n"
+    },
+    {
+      "in": "3\n60 60 60\n",
+      "out": "3\n"
+    },
+    {
+      "in": "4\n10 20 30 90\n",
+      "out": "1\n"
+    }
+  ]
+}

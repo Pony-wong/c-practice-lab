@@ -1,0 +1,44 @@
+{
+  "title": "日记有几行",
+  "topic": "file",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "数一数 diary.txt 有几行。这个文件可能不存在，那就输出 no file，程序不能崩溃。每一行末尾都有换行。"
+  ],
+  "input": "没有键盘输入，数据在 diary.txt 里（如果有的话）。",
+  "output": "行数，或者 no file。",
+  "hint": "fopen 打不开时会返回 NULL，要先检查。用 fgetc 一个个读字符，数 '\\n'。",
+  "why": "fgetc 的结果要用 int 存，因为读到结尾时它返回的 EOF 不是普通字符。",
+  "mistake": {
+    "note": "没检查 NULL，文件不存在时直接崩溃。",
+    "verdict": "crash"
+  },
+  "cases": [
+    {
+      "in": "",
+      "files": {
+        "diary.txt": "sunny\nrun 3 km\n"
+      },
+      "out": "2\n"
+    },
+    {
+      "in": "",
+      "out": "no file\n"
+    },
+    {
+      "in": "",
+      "files": {
+        "diary.txt": ""
+      },
+      "out": "0\n"
+    },
+    {
+      "in": "",
+      "files": {
+        "diary.txt": "a\n\nb\n"
+      },
+      "out": "3\n"
+    }
+  ]
+}

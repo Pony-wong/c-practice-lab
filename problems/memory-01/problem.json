@@ -1,0 +1,31 @@
+{
+  "title": "要多少借多少",
+  "topic": "memory",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "先读 n，再用 malloc 借一块正好放 n 个整数的内存，把数存进去，倒着输出，最后还回去。"
+  ],
+  "input": "第一行 n（1 到 1000），第二行 n 个整数。",
+  "output": "倒过来的 n 个数，用空格隔开。",
+  "hint": "int *a = malloc(n * sizeof(int)); 用起来和数组一样。最后 free(a)。",
+  "why": "malloc 的单位是字节，所以要乘 sizeof(int)。",
+  "mistake": {
+    "note": "只借了 n 个字节，不够放 n 个整数。",
+    "verdict": "crash"
+  },
+  "cases": [
+    {
+      "in": "4\n1 2 3 4\n",
+      "out": "4 3 2 1\n"
+    },
+    {
+      "in": "1\n9\n",
+      "out": "9\n"
+    },
+    {
+      "in": "6\n5 5 0 -1 2 8\n",
+      "out": "8 2 -1 0 5 5\n"
+    }
+  ]
+}

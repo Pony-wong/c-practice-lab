@@ -1,0 +1,39 @@
+{
+  "title": "音量别超范围",
+  "topic": "func",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "写一个函数 limit：把音量 x 限制在 low 和 high 之间。太小就返回 low，太大就返回 high，否则返回 x 自己。"
+  ],
+  "input": "一行三个整数：x、low、high。main 已经写好了。",
+  "output": "限制之后的音量。",
+  "hint": "函数里用 return 把结果交回去，不要在函数里 printf。",
+  "why": "return 会马上结束函数，所以前面的 if 都没中，才会走到最后一句。",
+  "mistake": {
+    "note": "太大时返回错了边界。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "120 0 100\n",
+      "out": "100\n"
+    },
+    {
+      "in": "-5 0 100\n",
+      "out": "0\n"
+    },
+    {
+      "in": "50 0 100\n",
+      "out": "50\n"
+    },
+    {
+      "in": "100 0 100\n",
+      "out": "100\n"
+    },
+    {
+      "in": "3 5 9\n",
+      "out": "5\n"
+    }
+  ]
+}

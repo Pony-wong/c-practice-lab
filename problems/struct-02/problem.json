@@ -1,0 +1,39 @@
+{
+  "title": "今天的销冠",
+  "topic": "struct",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "读 n 种饮料的名字、单价、数量，找出卖的钱最多的那一种。"
+  ],
+  "input": "第一行 n（1 到 50），接下来 n 行：名字（不超过 20 个字母）、单价、数量。",
+  "output": "销冠的名字和卖的钱。一样多就取先读到的。",
+  "hint": "struct Drink a[50]; 先假设第 0 个最多，记住它的下标。",
+  "why": "只记下标就够了，需要名字和钱的时候再从数组里取。",
+  "mistake": {
+    "note": "比的是单价，不是卖的总钱数。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "3\ntea 6 10\nlatte 18 5\ncocoa 15 2\n",
+      "out": "latte 90\n"
+    },
+    {
+      "in": "1\nmilk 5 0\n",
+      "out": "milk 0\n"
+    },
+    {
+      "in": "2\na 10 2\nb 5 4\n",
+      "out": "a 20\n"
+    },
+    {
+      "in": "3\nx 1 1\ny 2 2\nz 3 3\n",
+      "out": "z 9\n"
+    },
+    {
+      "in": "2\ncake 30 1\ntea 6 9\n",
+      "out": "tea 54\n"
+    }
+  ]
+}

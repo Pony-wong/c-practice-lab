@@ -1,0 +1,55 @@
+{
+  "title": "电量提示",
+  "topic": "branch",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "根据手机电量显示提示：0 到 20 是 low，21 到 79 是 ok，80 到 100 是 high，其他数字都是 error。"
+  ],
+  "input": "一个整数：电量，可能不合理。",
+  "output": "low、ok、high 或 error。",
+  "hint": "先把小于 0 和大于 100 的挑出来。“或者”用 ||。",
+  "why": "先处理不合理的数，剩下的就只要从小到大比。",
+  "mistake": {
+    "note": "“或者”写成了 &&，一个数不可能同时小于 0 又大于 100。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "15\n",
+      "out": "low\n"
+    },
+    {
+      "in": "20\n",
+      "out": "low\n"
+    },
+    {
+      "in": "21\n",
+      "out": "ok\n"
+    },
+    {
+      "in": "79\n",
+      "out": "ok\n"
+    },
+    {
+      "in": "80\n",
+      "out": "high\n"
+    },
+    {
+      "in": "100\n",
+      "out": "high\n"
+    },
+    {
+      "in": "101\n",
+      "out": "error\n"
+    },
+    {
+      "in": "-1\n",
+      "out": "error\n"
+    },
+    {
+      "in": "0\n",
+      "out": "low\n"
+    }
+  ]
+}

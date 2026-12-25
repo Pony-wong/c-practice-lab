@@ -1,0 +1,19 @@
+{
+  "title": "break 和 continue",
+  "topic": "loop",
+  "level": 1,
+  "kind": "read",
+  "text": [
+    "不运行，自己推一遍：这段程序会输出什么？"
+  ],
+  "input": "",
+  "output": "",
+  "hint": "continue 是跳过这一轮，break 是整个循环不做了。",
+  "why": "i=2 时跳过不打印；i=5 时直接离开循环，这时 i 还是 5，所以最后打印 5。",
+  "cases": [
+    {
+      "in": "",
+      "out": "1 3 4 5\n"
+    }
+  ]
+}

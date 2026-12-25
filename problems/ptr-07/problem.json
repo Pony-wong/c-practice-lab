@@ -1,0 +1,31 @@
+{
+  "title": "三个人换座位",
+  "topic": "pointer",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "写函数 rotate：a 的数给 b，b 的数给 c，c 的数给 a。用指针改 main 里的三个变量。"
+  ],
+  "input": "一行三个整数。",
+  "output": "换完以后 a、b、c 的值，用空格隔开。",
+  "hint": "先用一个临时变量把 *c 存起来，不然会被盖掉。",
+  "why": "临时变量存的是数，所以是 int，不是 int *。",
+  "mistake": {
+    "note": "顺序反了，*b 先被盖掉，*c 拿到的是 a 的数。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "1 2 3\n",
+      "out": "3 1 2\n"
+    },
+    {
+      "in": "5 5 9\n",
+      "out": "9 5 5\n"
+    },
+    {
+      "in": "-1 0 7\n",
+      "out": "7 -1 0\n"
+    }
+  ]
+}

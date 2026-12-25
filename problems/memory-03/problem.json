@@ -1,0 +1,35 @@
+{
+  "title": "新来的排最前",
+  "topic": "memory",
+  "level": 2,
+  "kind": "code",
+  "text": [
+    "写函数 push：新建一个结点，放到链表最前面，返回新的开头。依次加入 n 个数后，main 会把链表打印出来。"
+  ],
+  "input": "第一行 n（0 到 100），第二行 n 个整数。main 已经写好了。",
+  "output": "从头到尾的数；空链表输出 empty。",
+  "hint": "三步：malloc 一个结点；填上 data；让它的 next 指向原来的 head。",
+  "why": "不用管链表是不是空的：head 是 NULL 时，新结点的 next 正好就是 NULL。",
+  "mistake": {
+    "note": "新结点没有接上原来的链表，前面的都丢了。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "3\n1 2 3\n",
+      "out": "3 2 1\n"
+    },
+    {
+      "in": "0\n",
+      "out": "empty\n"
+    },
+    {
+      "in": "1\n7\n",
+      "out": "7\n"
+    },
+    {
+      "in": "4\n4 4 5 6\n",
+      "out": "6 5 4 4\n"
+    }
+  ]
+}

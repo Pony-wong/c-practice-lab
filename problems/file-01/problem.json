@@ -1,0 +1,47 @@
+{
+  "title": "文件里的账单",
+  "topic": "file",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "同一个文件夹里有个文件 bill.txt，里面是一些整数（每笔花的钱），个数不知道。算出有几笔、一共多少钱。"
+  ],
+  "input": "没有键盘输入，数据在 bill.txt 里。",
+  "output": "笔数和总数，用空格隔开。",
+  "hint": "fopen(\"bill.txt\", \"r\") 打开；while (fscanf(f, \"%d\", &x) == 1) 一直读到没有为止。",
+  "why": "fscanf 会返回成功读到几个数，读不到了就不是 1，循环自然停下。",
+  "mistake": {
+    "note": "用 feof 控制循环，最后会多算一次。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "",
+      "files": {
+        "bill.txt": "12 30 8\n"
+      },
+      "out": "3 50\n"
+    },
+    {
+      "in": "",
+      "files": {
+        "bill.txt": ""
+      },
+      "out": "0 0\n"
+    },
+    {
+      "in": "",
+      "files": {
+        "bill.txt": "5\n5\n\n10\n"
+      },
+      "out": "3 20\n"
+    },
+    {
+      "in": "",
+      "files": {
+        "bill.txt": "100"
+      },
+      "out": "1 100\n"
+    }
+  ]
+}

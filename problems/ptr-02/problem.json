@@ -1,0 +1,35 @@
+{
+  "title": "给手机充电",
+  "topic": "pointer",
+  "level": 1,
+  "kind": "code",
+  "text": [
+    "写函数 charge：给电量加上 add，最多充到 100。函数没有返回值，要通过指针直接改 main 里的 battery。"
+  ],
+  "input": "一行两个整数：现在的电量、要充的电量。main 已经写好了。",
+  "output": "充完以后的电量。",
+  "hint": "battery 是地址，*battery 才是电量。",
+  "why": "把地址传进函数，函数就能顺着地址改到外面的变量。",
+  "mistake": {
+    "note": "算在了自己的变量 now 里，没有写回 *battery。",
+    "verdict": "wrong"
+  },
+  "cases": [
+    {
+      "in": "30 25\n",
+      "out": "55\n"
+    },
+    {
+      "in": "90 30\n",
+      "out": "100\n"
+    },
+    {
+      "in": "0 0\n",
+      "out": "0\n"
+    },
+    {
+      "in": "60 40\n",
+      "out": "100\n"
+    }
+  ]
+}
